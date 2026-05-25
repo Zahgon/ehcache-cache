@@ -27,21 +27,18 @@ package org.mybatis.caches.ehcache;
  */
 public class EhBlockingCache extends AbstractEhcacheCache {
 
-  /**
-   * Instantiates a new eh blocking cache.
-   *
-   * @param id
-   *          the id
-   */
-  public EhBlockingCache(final String id) {
-    super(id);
-  }
+    /**
+     * Instantiates a new eh blocking cache.
+     *
+     * @param id
+     *          the id
+     */
+    public EhBlockingCache(final String id) {
+        super(id);
+    }
 
-  @Override
-  public Object removeObject(Object key) {
-    // this method is called during a rollback to release any previously acquired lock;
-    // removing the entry is the correct action for Ehcache 3 (null values are not supported).
-    return super.removeObject(key);
-  }
-
+    @Override
+    public Object removeObject(Object key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

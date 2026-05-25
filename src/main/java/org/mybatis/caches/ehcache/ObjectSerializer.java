@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.ByteBuffer;
-
 import org.ehcache.spi.serialization.Serializer;
 import org.ehcache.spi.serialization.SerializerException;
 
@@ -35,42 +34,28 @@ import org.ehcache.spi.serialization.SerializerException;
  */
 public class ObjectSerializer implements Serializer<Object> {
 
-  /**
-   * Constructor required by Ehcache 3's serializer contract.
-   *
-   * @param loader
-   *          the class loader to use when deserialising objects
-   */
-  public ObjectSerializer(ClassLoader loader) {
-    // class loader is not used; standard ObjectInputStream resolves classes through the context class loader
-  }
-
-  @Override
-  public ByteBuffer serialize(Object object) throws SerializerException {
-    try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        ObjectOutputStream oos = new ObjectOutputStream(baos)) {
-      oos.writeObject(object);
-      oos.flush();
-      return ByteBuffer.wrap(baos.toByteArray());
-    } catch (IOException e) {
-      throw new SerializerException("Failed to serialize object", e);
+    /**
+     * Constructor required by Ehcache 3's serializer contract.
+     *
+     * @param loader
+     *          the class loader to use when deserialising objects
+     */
+    public ObjectSerializer(ClassLoader loader) {
+        // class loader is not used; standard ObjectInputStream resolves classes through the context class loader
     }
-  }
 
-  @Override
-  public Object read(ByteBuffer binary) throws ClassNotFoundException, SerializerException {
-    byte[] bytes = new byte[binary.remaining()];
-    binary.get(bytes);
-    try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
-      return ois.readObject();
-    } catch (IOException e) {
-      throw new SerializerException("Failed to deserialize object", e);
+    @Override
+    public ByteBuffer serialize(Object object) throws SerializerException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  public boolean equals(Object object, ByteBuffer binary) throws ClassNotFoundException, SerializerException {
-    return object.equals(read(binary));
-  }
+    @Override
+    public Object read(ByteBuffer binary) throws ClassNotFoundException, SerializerException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public boolean equals(Object object, ByteBuffer binary) throws ClassNotFoundException, SerializerException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

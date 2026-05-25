@@ -38,86 +38,75 @@ import java.io.Serializable;
  */
 final class HashKeyWrapper implements Serializable {
 
-  private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-  /** The original, unwrapped cache key. */
-  private final Object key;
+    /**
+     * The original, unwrapped cache key.
+     */
+    private final Object key;
 
-  /**
-   * The pre-mixed hash code, computed once at construction time. Using a {@code final} field avoids re-computing the
-   * mixing on every lookup.
-   */
-  private final int hash;
+    /**
+     * The pre-mixed hash code, computed once at construction time. Using a {@code final} field avoids re-computing the
+     * mixing on every lookup.
+     */
+    private final int hash;
 
-  /**
-   * Wraps {@code key}, pre-computing its mixed hash.
-   *
-   * @param key
-   *          the original cache key; may be {@code null}
-   */
-  HashKeyWrapper(Object key) {
-    this.key = key;
-    this.hash = fmix32(key == null ? 0 : key.hashCode());
-  }
-
-  /**
-   * Returns the original cache key that this wrapper was constructed with.
-   *
-   * @return the original key, possibly {@code null}
-   */
-  Object getKey() {
-    return key;
-  }
-
-  /**
-   * Returns the pre-mixed hash code of the wrapped key.
-   * <p>
-   * The value is derived by applying the Murmur3 32-bit finalizer (fmix32) to {@code key.hashCode()}. The finalizer has
-   * excellent avalanche properties: every output bit depends on every input bit, so an attacker who knows the raw
-   * {@code hashCode()} of a key cannot predict which Ehcache 3 internal bucket the mixed hash will land in.
-   * </p>
-   */
-  @Override
-  public int hashCode() {
-    return hash;
-  }
-
-  /**
-   * Two {@code HashKeyWrapper} instances are equal when their wrapped keys are equal according to
-   * {@link Object#equals}.
-   */
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj) {
-      return true;
+    /**
+     * Wraps {@code key}, pre-computing its mixed hash.
+     *
+     * @param key
+     *          the original cache key; may be {@code null}
+     */
+    HashKeyWrapper(Object key) {
+        this.key = key;
+        this.hash = fmix32(key == null ? 0 : key.hashCode());
     }
-    if (!(obj instanceof HashKeyWrapper)) {
-      return false;
+
+    /**
+     * Returns the original cache key that this wrapper was constructed with.
+     *
+     * @return the original key, possibly {@code null}
+     */
+    Object getKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    HashKeyWrapper other = (HashKeyWrapper) obj;
-    return key == null ? other.key == null : key.equals(other.key);
-  }
 
-  @Override
-  public String toString() {
-    return "HashKeyWrapper{" + key + "}";
-  }
+    /**
+     * Returns the pre-mixed hash code of the wrapped key.
+     * <p>
+     * The value is derived by applying the Murmur3 32-bit finalizer (fmix32) to {@code key.hashCode()}. The finalizer has
+     * excellent avalanche properties: every output bit depends on every input bit, so an attacker who knows the raw
+     * {@code hashCode()} of a key cannot predict which Ehcache 3 internal bucket the mixed hash will land in.
+     * </p>
+     */
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Murmur3 32-bit finalizer (fmix32). Applies three xor-shift-multiply rounds that give near-perfect bit avalanche.
-   *
-   * @param h
-   *          raw hash value to mix
-   *
-   * @return mixed hash value
-   */
-  static int fmix32(int h) {
-    h ^= h >>> 16;
-    h *= 0x85ebca6b;
-    h ^= h >>> 13;
-    h *= 0xc2b2ae35;
-    h ^= h >>> 16;
-    return h;
-  }
+    /**
+     * Two {@code HashKeyWrapper} instances are equal when their wrapped keys are equal according to
+     * {@link Object#equals}.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Murmur3 32-bit finalizer (fmix32). Applies three xor-shift-multiply rounds that give near-perfect bit avalanche.
+     *
+     * @param h
+     *          raw hash value to mix
+     *
+     * @return mixed hash value
+     */
+    static int fmix32(int h) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

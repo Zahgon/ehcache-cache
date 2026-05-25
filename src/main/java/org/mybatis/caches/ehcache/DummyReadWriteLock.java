@@ -27,53 +27,54 @@ import java.util.concurrent.locks.ReadWriteLock;
  */
 class DummyReadWriteLock implements ReadWriteLock {
 
-  /** The lock. */
-  private Lock lock = new DummyLock();
-
-  @Override
-  public Lock readLock() {
-    return lock;
-  }
-
-  @Override
-  public Lock writeLock() {
-    return lock;
-  }
-
-  /**
-   * The Class DummyLock.
-   */
-  static class DummyLock implements Lock {
+    /**
+     * The lock.
+     */
+    private Lock lock = new DummyLock();
 
     @Override
-    public void lock() {
-      // Not implemented
+    public Lock readLock() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void lockInterruptibly() throws InterruptedException {
-      // Not implemented
+    public Lock writeLock() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override
-    public boolean tryLock() {
-      return true;
-    }
+    /**
+     * The Class DummyLock.
+     */
+    static class DummyLock implements Lock {
 
-    @Override
-    public boolean tryLock(long paramLong, TimeUnit paramTimeUnit) throws InterruptedException {
-      return true;
-    }
+        @Override
+        public void lock() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-    @Override
-    public void unlock() {
-      // Not implemented
-    }
+        @Override
+        public void lockInterruptibly() throws InterruptedException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-    @Override
-    public Condition newCondition() {
-      return null;
-    }
-  }
+        @Override
+        public boolean tryLock() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
+        @Override
+        public boolean tryLock(long paramLong, TimeUnit paramTimeUnit) throws InterruptedException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public void unlock() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Condition newCondition() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -20,3 +20,8 @@ velocity.log
 .mvn/wrapper/maven-wrapper.jar
 .DS_Store
 *.releaseBackup
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/
